@@ -1,0 +1,230 @@
+/* Slightly widen center column (+40px) and Actions column to fit the 5th button cleanly */
+#wrap {
+    width: 990px;
+    max-width: 96%;
+}
+
+#main_table th#main_table_head_actions,
+#ypl_pinned_table th.ypl_head_actions {
+    min-width: 148px;
+}
+
+#main_table td.actions,
+#ypl_pinned_table td.actions {
+    white-space: nowrap;
+    min-width: 148px;
+}
+
+/* Pushpin action button (matches YOURLS 22x22 hover button style) */
+td.actions a.button_ypl_pin,
+td.actions a.button_ypl_pin_active {
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 14px 14px;
+}
+
+/* Unpinned state: outline pushpin */
+td.actions a.button_ypl_pin {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a85b3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 17v5'/%3E%3Cpath d='M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1 1 1 0 0 1 1 1z'/%3E%3C/svg%3E");
+}
+
+/* Pinned state: filled pushpin with subtle highlight */
+td.actions a.button_ypl_pin_active {
+    background-color: #dceef8;
+    border-color: #2a85b3;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232a85b3' stroke='%232a85b3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 17v5'/%3E%3Cpath d='M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1 1 1 0 0 1 1 1z'/%3E%3C/svg%3E");
+}
+
+/* Pinned Links container */
+#ypl_pinned_container {
+    margin: 10px 0 14px 0;
+}
+
+#ypl_pinned_container.ypl_empty {
+    display: none;
+    margin: 0;
+}
+
+.ypl_section_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 8px;
+    background: #d9eaf4;
+    border: 1px solid #88c0eb;
+    border-bottom: none;
+    font-size: 12px;
+}
+
+.ypl_section_title {
+    font-weight: bold;
+    color: #1f5c7a;
+}
+
+.ypl_settings_link {
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.ypl_settings_link:hover {
+    text-decoration: underline;
+}
+
+/* Regular mode table matches #main_table hover behavior */
+#ypl_pinned_table {
+    width: 100%;
+    margin: 0;
+    border: 1px solid #88c0eb;
+}
+
+#ypl_pinned_table td.actions .button {
+    visibility: hidden;
+}
+
+#ypl_pinned_table tr:hover td.actions .button {
+    visibility: visible;
+}
+
+/* Compact mode list */
+#ypl_pinned_container ul#ypl_pinned_list.ypl_compact_list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #88c0eb;
+    background: #f5faff;
+}
+
+#ypl_pinned_container ul#ypl_pinned_list .ypl_compact_item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 10px;
+    margin: 0;
+    border-bottom: 1px solid #d9e6f0;
+    font-size: 13px;
+    min-width: 0;
+    box-sizing: border-box;
+    float: none;
+    width: auto;
+}
+
+#ypl_pinned_container ul#ypl_pinned_list .ypl_compact_item:last-child {
+    border-bottom: none;
+}
+
+#ypl_pinned_container ul#ypl_pinned_list .ypl_compact_item:hover {
+    background: #eaf4fc;
+}
+
+/* Optional 2-column responsive layout for Compact mode */
+#ypl_pinned_container ul#ypl_pinned_list.ypl_compact_cols_2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+#ypl_pinned_container ul#ypl_pinned_list.ypl_compact_cols_2 .ypl_compact_item {
+    border-bottom: 1px solid #d9e6f0;
+}
+
+#ypl_pinned_container ul#ypl_pinned_list.ypl_compact_cols_2 .ypl_compact_item:nth-child(odd) {
+    border-right: 3px solid #88c0eb;
+}
+
+#ypl_pinned_container ul#ypl_pinned_list.ypl_compact_cols_2 .ypl_compact_item:only-child {
+    grid-column: 1 / -1;
+    border-right: none;
+    border-bottom: none;
+}
+
+#ypl_pinned_container ul#ypl_pinned_list.ypl_compact_cols_2 .ypl_compact_item:last-child,
+#ypl_pinned_container ul#ypl_pinned_list.ypl_compact_cols_2 .ypl_compact_item:nth-last-child(2):nth-child(odd) {
+    border-bottom: none;
+}
+
+@media (max-width: 860px) {
+    #ypl_pinned_container ul#ypl_pinned_list.ypl_compact_cols_2 {
+        grid-template-columns: 1fr !important;
+    }
+
+    #ypl_pinned_container ul#ypl_pinned_list.ypl_compact_cols_2 .ypl_compact_item:nth-child(odd) {
+        border-right: none;
+    }
+
+    #ypl_pinned_container ul#ypl_pinned_list.ypl_compact_cols_2 .ypl_compact_item:nth-last-child(2):nth-child(odd) {
+        border-bottom: 1px solid #d9e6f0;
+    }
+}
+
+.ypl_compact_short {
+    font-weight: bold;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.ypl_compact_sep {
+    color: #9ab3c5;
+    flex-shrink: 0;
+}
+
+.ypl_compact_title {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #333;
+}
+
+.ypl_compact_clicks {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 12px;
+    color: #555;
+    font-variant-numeric: tabular-nums;
+}
+
+.ypl_compact_unpin {
+    display: inline-block;
+    margin-left: auto;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border-radius: 3px;
+    border: 1px solid transparent;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 13px 13px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232a85b3' stroke='%232a85b3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 17v5'/%3E%3Cpath d='M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1 1 1 0 0 1 1 1z'/%3E%3C/svg%3E");
+}
+
+.ypl_compact_unpin:hover {
+    background-color: #dceef8;
+    border-color: #2a85b3;
+}
+
+/* Reorder arrows */
+.ypl_reorder_wrap {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    margin-right: 4px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.ypl_reorder_btn {
+    font-size: 8px;
+    line-height: 9px;
+    text-decoration: none;
+    color: #2a85b3;
+    cursor: pointer;
+}
+
+.ypl_reorder_btn:hover {
+    color: #0e4a69;
+}
+
+.ypl_reorder_disabled {
+    color: #c0cfd9;
+    cursor: default;
+}
