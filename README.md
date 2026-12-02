@@ -1,5 +1,7 @@
 # YOURLS Pinned Links
 
+[![Listed in Awesome YOURLS!](https://img.shields.io/badge/Awesome-YOURLS-C5A3BE)](https://github.com/YOURLS/awesome/)
+
 A [YOURLS](https://yourls.org/) plugin that lets administrators pin important short links to the top of the admin interface—between the manual URL entry bar and the main link list.
 
 ## Features
